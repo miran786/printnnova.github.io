@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print N Nova - Coming Soon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating:nth-child(2) {
+            animation-delay: 2s;
+        }
+        
+        .floating:nth-child(3) {
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(255, 255, 255, 0.6); }
+        }
+        
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-4xl mx-auto text-center text-white">
+        <!-- Logo/Brand -->
+        <div class="mb-8">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight">
+                Print <span class="text-yellow-300">N</span> Nova
+            </h1>
+            <div class="w-24 h-1 bg-yellow-300 mx-auto rounded-full"></div>
+        </div>
+        
+        <!-- Floating Product Icons -->
+        <div class="flex justify-center space-x-8 mb-12">
+            <div class="floating text-6xl">👕</div>
+            <div class="floating text-6xl">☕</div>
+            <div class="floating text-6xl">🎨</div>
+        </div>
+        
+        <!-- Main Message -->
+        <div class="mb-12">
+            <h2 class="text-3xl md:text-4xl font-semibold mb-6">
+                Something Amazing is Coming Soon!
+            </h2>
+            <p class="text-xl md:text-2xl text-gray-200 mb-4">
+                Custom T-Shirts • Personalized Mugs • Unique Gifts
+            </p>
+            <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+                We're crafting the perfect platform for all your custom printing needs. 
+                Get ready to bring your ideas to life with premium quality products!
+            </p>
+        </div>
+        
+        <!-- Countdown Timer -->
+        <div class="mb-12">
+            <h3 class="text-2xl font-semibold mb-6">Launching In:</h3>
+            <div class="flex justify-center space-x-4" id="countdown">
+                <div class="countdown-box rounded-lg p-4 min-w-[80px]">
+                    <div class="text-3xl font-bold" id="days">30</div>
+                    <div class="text-sm text-gray-300">Days</div>
+                </div>
+                <div class="countdown-box rounded-lg p-4 min-w-[80px]">
+                    <div class="text-3xl font-bold" id="hours">12</div>
+                    <div class="text-sm text-gray-300">Hours</div>
+                </div>
+                <div class="countdown-box rounded-lg p-4 min-w-[80px]">
+                    <div class="text-3xl font-bold" id="minutes">45</div>
+                    <div class="text-sm text-gray-300">Minutes</div>
+                </div>
+                <div class="countdown-box rounded-lg p-4 min-w-[80px]">
+                    <div class="text-3xl font-bold" id="seconds">30</div>
+                    <div class="text-sm text-gray-300">Seconds</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Email Signup -->
+        <div class="mb-12">
+            <h3 class="text-2xl font-semibold mb-4">Be the First to Know!</h3>
+            <p class="text-gray-300 mb-6">Get notified when we launch and receive exclusive early-bird offers</p>
+            <div class="max-w-md mx-auto">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input 
+                        type="email" 
+                        placeholder="Enter your email address"
+                        class="flex-1 px-6 py-3 rounded-full text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-300"
+                        id="emailInput"
+                    >
+                    <button 
+                        onclick="subscribeEmail()"
+                        class="bg-yellow-400 hover:bg-yellow-500 text-gray-800 font-semibold px-8 py-3 rounded-full transition-all duration-300 pulse-glow"
+                    >
+                        Notify Me!
+                    </button>
+                </div>
+                <div id="subscribeMessage" class="mt-4 text-green-300 hidden">
+                    ✅ Thanks! We'll notify you when we launch!
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Preview -->
+        <div class="grid md:grid-cols-3 gap-8 mb-12">
+            <div class="countdown-box rounded-xl p-6">
+                <div class="text-4xl mb-4">🎯</div>
+                <h4 class="text-xl font-semibold mb-2">Custom Designs</h4>
+                <p class="text-gray-300">Upload your own designs or choose from our premium collection</p>
+            </div>
+            <div class="countdown-box rounded-xl p-6">
+                <div class="text-4xl mb-4">⚡</div>
+                <h4 class="text-xl font-semibold mb-2">Fast Delivery</h4>
+                <p class="text-gray-300">Quick turnaround times without compromising on quality</p>
+            </div>
+            <div class="countdown-box rounded-xl p-6">
+                <div class="text-4xl mb-4">💎</div>
+                <h4 class="text-xl font-semibold mb-2">Premium Quality</h4>
+                <p class="text-gray-300">Only the finest materials and printing techniques</p>
+            </div>
+        </div>
+        
+        <!-- Social Links -->
+        <div class="text-center">
+            <p class="text-gray-300 mb-4">Follow us for updates:</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-2xl hover:text-yellow-300 transition-colors duration-300">📘</a>
+                <a href="#" class="text-2xl hover:text-yellow-300 transition-colors duration-300">📷</a>
+                <a href="#" class="text-2xl hover:text-yellow-300 transition-colors duration-300">🐦</a>
+                <a href="#" class="text-2xl hover:text-yellow-300 transition-colors duration-300">💼</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            // Set launch date (30 days from now)
+            const launchDate = new Date();
+            launchDate.setDate(launchDate.getDate() + 30);
+            
+            const now = new Date().getTime();
+            const distance = launchDate.getTime() - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // Email subscription (demo functionality)
+        function subscribeEmail() {
+            const email = document.getElementById('emailInput').value;
+            const messageDiv = document.getElementById('subscribeMessage');
+            
+            if (email && email.includes('@')) {
+                document.getElementById('emailInput').value = '';
+                messageDiv.classList.remove('hidden');
+                setTimeout(() => {
+                    messageDiv.classList.add('hidden');
+                }, 5000);
+            } else {
+                alert('Please enter a valid email address');
+            }
+        }
+        
+        // Allow Enter key to submit email
+        document.getElementById('emailInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                subscribeEmail();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ef34a992f04043',t:'MTc1NTE2MTQzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
